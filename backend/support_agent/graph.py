@@ -7,8 +7,7 @@ from langgraph.graph import END, START, StateGraph
 
 from support_agent.llm import get_model
 from support_agent.tools import find_customer
-
-SYSTEM_PROMPT = "You are a friendly customer support agent for Kleinkram Shop. Keep answers short."
+from support_agent.prompts import build_system_prompt
 
 TOOLS = [find_customer]
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
@@ -21,7 +20,7 @@ model = get_model().bind_tools(TOOLS)
 
 
 def agent(state: State) -> dict:
-    response = model.invoke([SystemMessage(content=SYSTEM_PROMPT)] + state["messages"])
+    response = model.invoke([SystemMessage(content=build_system_prompt())] + state["messages"])
     return {"messages": [response]}
 
 
@@ -31,7 +30,7 @@ def tools(state: State) -> dict:
     for call in state["messages"][-1].tool_calls:
         output = TOOLS_BY_NAME[call["name"]].invoke(call["args"])
         results.append(
-            ToolMessage(content=json.dumps(output, default=str), tool_call_id=call["id"])
+            ToolMessage(content=json.dumps(output, default=str, ensure_ascii=False), tool_call_id=call["id"])
         )
     return {"messages": results}
 
