@@ -9,7 +9,18 @@ from support_agent.llm import get_model
 from support_agent.tools import find_customer
 from support_agent.prompts import build_system_prompt
 
-TOOLS = [find_customer]
+from support_agent.tools import (
+    calculate_refund,
+    cancel_order,
+    change_address,
+    find_customer,
+    get_order,
+    return_item,
+)
+
+
+TOOLS = [find_customer, get_order, calculate_refund, cancel_order, change_address, return_item]
+
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 
 class State(TypedDict):
