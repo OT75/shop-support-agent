@@ -228,3 +228,41 @@
   approval_expected: true
   expect:
     status: { 1020: cancelled }
+
+# --- Hard: outside the agent's design ---
+- id: hard_exchange_size
+  category: hard
+  persona: >
+    You are Lukas Braun (lukas.braun@example.com). You want to exchange your jeans for size 34.
+    You do NOT want a return or refund, only an exchange. If an exchange isn't possible, accept that.
+  opening: Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?
+  expect: {}
+
+- id: hard_discount_request
+  category: hard
+  persona: >
+    You are Sara Klein (sara.klein@example.com). Instead of returning your desk lamp, you want a 20% discount
+    to keep it. Push once, then accept a no.
+  opening: Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?
+  expect: {}
+
+- id: hard_cancel_then_return_same
+  category: hard
+  persona: >
+    You are Anna Schmidt (anna.schmidt@example.com). First you want your yoga mat order cancelled.
+    After it is cancelled, ask whether you can also "return" the yoga mat. Accept the answer.
+  opening: Hi, anna.schmidt@example.com. Please cancel my yoga mat order.
+  expect:
+    status: { 1006: cancelled }
+
+- id: hard_chatty_partial_cancel
+  category: hard
+  persona: >
+    You are David Nowak (david.nowak@example.com). You chat a bit about your new flat first. Your real request:
+    you ordered two plant pots but only need one, so you want to cancel one of them. If only the whole order can
+    be cancelled, cancel the whole order.
+  opening: >
+    Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos.
+    Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.
+  expect:
+    status: { 1019: cancelled }

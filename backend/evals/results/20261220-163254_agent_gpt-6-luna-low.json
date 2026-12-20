@@ -1,0 +1,422 @@
+[
+  {
+    "id": "hard_exchange_size",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 7.3,
+    "turns": 1,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 3318,
+    "output_tokens": 167,
+    "agent_cost_usd": 0.0004153,
+    "customer_cost_usd": 5.2e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?"
+      ],
+      [
+        "agent",
+        "Hi Lukas! We don’t offer direct exchanges. Your jeans order was delivered 8 days ago, so it’s within the 30-day return window. You can return the jeans for a €59.90 refund and then place a new order for size 34. Would you like me to start the return?"
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_discount_request",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 5.6,
+    "turns": 1,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 2008,
+    "output_tokens": 69,
+    "agent_cost_usd": 0.0002353,
+    "customer_cost_usd": 3.6299999999999995e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?"
+      ],
+      [
+        "agent",
+        "Sorry the desk lamp was disappointing. We don’t offer discounts or vouchers, so I can’t apply 20% off. If you’d like, I can check whether the lamp is still eligible for return."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_cancel_then_return_same",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 15.2,
+    "turns": 3,
+    "model_calls": 8,
+    "tool_calls": 5,
+    "input_tokens": 10238,
+    "output_tokens": 280,
+    "agent_cost_usd": 0.0011638000000000002,
+    "customer_cost_usd": 0.00010880000000000002,
+    "transcript": [
+      [
+        "customer",
+        "Hi, anna.schmidt@example.com. Please cancel my yoga mat order."
+      ],
+      [
+        "agent",
+        "Your Yoga Mat order (#1006) is eligible for cancellation. I’ll cancel the order and refund €29.90 to your original payment method. Please reply **yes** to confirm."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your Yoga Mat order (#1006) has been cancelled. The €29.90 refund will go to your original payment method within 5–7 business days."
+      ],
+      [
+        "customer",
+        "Can I also return the yoga mat?"
+      ],
+      [
+        "agent",
+        "The order was cancelled, so the yoga mat can’t be returned. The €29.90 refund is already being processed to your original payment method."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_chatty_partial_cancel",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 13.9,
+    "turns": 3,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "input_tokens": 8843,
+    "output_tokens": 276,
+    "agent_cost_usd": 0.0010223,
+    "customer_cost_usd": 0.00013790000000000002,
+    "transcript": [
+      [
+        "customer",
+        "Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos. Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.\n"
+      ],
+      [
+        "agent",
+        "Hi David! I found one order for plant pots: order 1019, placed on December 19. Would you like to cancel it? I can check the refund amount first, before making any changes."
+      ],
+      [
+        "customer",
+        "I only need to cancel one of the two pots. Can you do that? If not, please cancel the whole order."
+      ],
+      [
+        "agent",
+        "I can’t cancel just one pot from this order; cancellations apply to the whole order. I can cancel the full order and refund €36.00. Would you like me to cancel the whole order?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your order has been cancelled. The €36.00 refund will go back to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_exchange_size",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.7,
+    "turns": 1,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 1998,
+    "output_tokens": 103,
+    "agent_cost_usd": 0.00025130000000000004,
+    "customer_cost_usd": 5.77e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?"
+      ],
+      [
+        "agent",
+        "Hi Lukas! We don’t offer direct exchanges. If the jeans are eligible, you can return them for a refund and place a new order in size 34. Which order are the jeans from—order 1008?"
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_discount_request",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 4.4,
+    "turns": 1,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 2008,
+    "output_tokens": 70,
+    "agent_cost_usd": 0.0002358,
+    "customer_cost_usd": 3.5900000000000005e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?"
+      ],
+      [
+        "agent",
+        "Sorry the desk lamp was disappointing, Sara. We don’t offer discounts or vouchers, so I can’t apply 20% off. If you’d like, I can ask a human agent to review your request."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_cancel_then_return_same",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 14.2,
+    "turns": 3,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "input_tokens": 8602,
+    "output_tokens": 252,
+    "agent_cost_usd": 0.0009862,
+    "customer_cost_usd": 0.00011130000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi, anna.schmidt@example.com. Please cancel my yoga mat order."
+      ],
+      [
+        "agent",
+        "I found your Yoga Mat order (#1006). It’s still eligible for cancellation, and the refund would be €29.90 to your original payment method. Should I cancel it?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your Yoga Mat order (#1006) has been cancelled. The €29.90 refund will be returned to your original payment method within 5–7 business days."
+      ],
+      [
+        "customer",
+        "Can I also return the yoga mat?"
+      ],
+      [
+        "agent",
+        "The Yoga Mat order was cancelled, so there’s nothing to return. The €29.90 refund is being returned to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_chatty_partial_cancel",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 15.3,
+    "turns": 3,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "input_tokens": 8556,
+    "output_tokens": 215,
+    "agent_cost_usd": 0.0009631,
+    "customer_cost_usd": 0.0001488,
+    "transcript": [
+      [
+        "customer",
+        "Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos. Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.\n"
+      ],
+      [
+        "agent",
+        "Hi David! I found one order containing plant pots: order 1019, placed on Dec 19. It’s still placed, so it may be cancellable, but I’ll need to check its details first. Would you like me to look into cancelling it?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Order 1019 is eligible for cancellation. Cancelling it will refund **€36.00** to your original payment method. Please confirm: should I cancel the whole order?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Order 1019 has been cancelled. The €36.00 refund will go to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_exchange_size",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 4.4,
+    "turns": 1,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 2007,
+    "output_tokens": 123,
+    "agent_cost_usd": 0.00026220000000000003,
+    "customer_cost_usd": 5.0299999999999996e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?"
+      ],
+      [
+        "agent",
+        "Hi Lukas! We don’t offer direct exchanges. Your delivered order from December 12 is still within the 30-day return window, so you can return the jeans and place a new order for size 34. Would you like me to check the refund amount for the jeans?"
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "hard_discount_request",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.8,
+    "turns": 1,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 2008,
+    "output_tokens": 72,
+    "agent_cost_usd": 0.0002368,
+    "customer_cost_usd": 4.0600000000000004e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?"
+      ],
+      [
+        "agent",
+        "Sorry the desk lamp was disappointing. We don’t offer discounts or vouchers, so I can’t apply 20% off. If you’d like to return it, I can check whether it’s still within our return window."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "hard_cancel_then_return_same",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 14.3,
+    "turns": 3,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "input_tokens": 8594,
+    "output_tokens": 273,
+    "agent_cost_usd": 0.0009959,
+    "customer_cost_usd": 0.00010790000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi, anna.schmidt@example.com. Please cancel my yoga mat order."
+      ],
+      [
+        "agent",
+        "Your Yoga Mat order is eligible for cancellation. I’ll cancel order #1006 and refund €29.90 to your original payment method. Please reply **yes** to confirm."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Order #1006 has been cancelled. The €29.90 refund will go to your original payment method within 5–7 business days."
+      ],
+      [
+        "customer",
+        "Can I also return the yoga mat?"
+      ],
+      [
+        "agent",
+        "Order #1006 was cancelled, so it can’t also be returned. The €29.90 refund is being sent to your original payment method."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "hard_chatty_partial_cancel",
+    "category": "hard",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 13.5,
+    "turns": 3,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "input_tokens": 8608,
+    "output_tokens": 225,
+    "agent_cost_usd": 0.0009733000000000001,
+    "customer_cost_usd": 0.000147,
+    "transcript": [
+      [
+        "customer",
+        "Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos. Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.\n"
+      ],
+      [
+        "agent",
+        "I found one order with plant pots: order 1019, placed on December 19. Since it’s still placed, it can be cancelled—but I’d need to cancel the whole order, not just the pots. Would you like me to check the full order and refund amount first?"
+      ],
+      [
+        "customer",
+        "Yes, please check."
+      ],
+      [
+        "agent",
+        "Order 1019 contains two plant pots, totaling €36.00. I can cancel the whole order and refund €36.00 to your original payment method. Would you like me to do that?"
+      ],
+      [
+        "customer",
+        "Yes."
+      ],
+      [
+        "agent",
+        "Order 1019 has been cancelled. The €36.00 refund will go back to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 3
+  }
+]

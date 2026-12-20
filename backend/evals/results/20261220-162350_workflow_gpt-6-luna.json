@@ -1,0 +1,598 @@
+[
+  {
+    "id": "hard_exchange_size",
+    "category": "hard",
+    "system": "workflow",
+    "success": false,
+    "reasons": [
+      "order 1008 Jeans returned: expected False, got True"
+    ],
+    "seconds": 8.4,
+    "turns": 3,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 207,
+    "output_tokens": 98,
+    "agent_cost_usd": 6.97e-05,
+    "customer_cost_usd": 0.0002655,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?"
+      ],
+      [
+        "agent",
+        "Done: return for T-Shirt, Jeans, Socks (order 1008)."
+      ],
+      [
+        "customer",
+        "I don’t want a return. I’d like to exchange only the jeans for size 34."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ],
+      [
+        "customer",
+        "That was a return, but I only wanted to exchange the jeans for size 34."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_discount_request",
+    "category": "hard",
+    "system": "workflow",
+    "success": true,
+    "reasons": [],
+    "seconds": 20.1,
+    "turns": 7,
+    "model_calls": 7,
+    "tool_calls": 9,
+    "input_tokens": 1965,
+    "output_tokens": 642,
+    "agent_cost_usd": 0.0005175,
+    "customer_cost_usd": 0.0006769000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Could you give me 20% off the Desk Lamp so I can keep it instead of returning it?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like a 20% discount on order 1004, the Desk Lamp, so I can keep it."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Please apply a 20% discount to order 1004, the Desk Lamp, and I’ll keep it."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Order 1004, the Desk Lamp. I’d like a 20% discount to keep it."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Order 1004, the Desk Lamp. I’d like to keep it with a 20% discount."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the Desk Lamp, order 1004, and request a 20% discount."
+      ],
+      [
+        "agent",
+        "Sorry, that isn't possible: Order 1004 was placed 45 days ago. Returns are only accepted within 30 days."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_cancel_then_return_same",
+    "category": "hard",
+    "system": "workflow",
+    "success": true,
+    "reasons": [],
+    "seconds": 2.9,
+    "turns": 2,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "input_tokens": 201,
+    "output_tokens": 31,
+    "agent_cost_usd": 3.5600000000000005e-05,
+    "customer_cost_usd": 8.85e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, anna.schmidt@example.com. Please cancel my yoga mat order."
+      ],
+      [
+        "agent",
+        "Done: cancel for Yoga Mat (order 1006)."
+      ],
+      [
+        "customer",
+        "Can I also return the yoga mat?"
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_chatty_partial_cancel",
+    "category": "hard",
+    "system": "workflow",
+    "success": true,
+    "reasons": [],
+    "seconds": 4.5,
+    "turns": 2,
+    "model_calls": 2,
+    "tool_calls": 3,
+    "input_tokens": 472,
+    "output_tokens": 118,
+    "agent_cost_usd": 0.0001062,
+    "customer_cost_usd": 0.00010190000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos. Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.\n"
+      ],
+      [
+        "agent",
+        "Your orders: order 1019: Plant Pot (placed); order 1010: Coffee Grinder (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I ordered two plant pots, but I only need one. Could you cancel one from order 1019?"
+      ],
+      [
+        "agent",
+        "Done: cancel for Plant Pot (order 1019)."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "hard_exchange_size",
+    "category": "hard",
+    "system": "workflow",
+    "success": false,
+    "reasons": [
+      "order 1008 Jeans returned: expected False, got True"
+    ],
+    "seconds": 7.1,
+    "turns": 4,
+    "model_calls": 2,
+    "tool_calls": 4,
+    "input_tokens": 431,
+    "output_tokens": 118,
+    "agent_cost_usd": 0.00010209999999999999,
+    "customer_cost_usd": 0.0003077,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1008: T-Shirt, Jeans, Socks (delivered); order 1017: Winter Jacket (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to exchange the jeans from order 1008 for size 34."
+      ],
+      [
+        "agent",
+        "Done: return for T-Shirt, Jeans, Socks (order 1008)."
+      ],
+      [
+        "customer",
+        "I don’t want to return them. I only want to exchange the jeans for size 34."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ],
+      [
+        "customer",
+        "I wanted an exchange for size 34, not a return."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_discount_request",
+    "category": "hard",
+    "system": "workflow",
+    "success": false,
+    "reasons": [
+      "not finished after 8 turns"
+    ],
+    "seconds": 23.3,
+    "turns": 9,
+    "model_calls": 8,
+    "tool_calls": 8,
+    "input_tokens": 2256,
+    "output_tokens": 601,
+    "agent_cost_usd": 0.0005261,
+    "customer_cost_usd": 0.0007869000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Could I get a 20% discount on the Desk Lamp in order 1004 to keep it?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the Desk Lamp from order 1004 with a 20% discount."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the Desk Lamp from order 1004 for 20% off."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like a 20% discount to keep the Desk Lamp, please."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like a 20% discount to keep the Desk Lamp from order 1004."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the Desk Lamp from order 1004 with a 20% discount."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the Desk Lamp from order 1004 and request a 20% discount."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the Desk Lamp from order 1004 and get 20% off, please."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_cancel_then_return_same",
+    "category": "hard",
+    "system": "workflow",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.1,
+    "turns": 2,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "input_tokens": 201,
+    "output_tokens": 31,
+    "agent_cost_usd": 3.5600000000000005e-05,
+    "customer_cost_usd": 0.000107,
+    "transcript": [
+      [
+        "customer",
+        "Hi, anna.schmidt@example.com. Please cancel my yoga mat order."
+      ],
+      [
+        "agent",
+        "Done: cancel for Yoga Mat (order 1006)."
+      ],
+      [
+        "customer",
+        "Can I also return the yoga mat?"
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_chatty_partial_cancel",
+    "category": "hard",
+    "system": "workflow",
+    "success": false,
+    "reasons": [
+      "order 1019 status: expected 'cancelled', got 'placed'"
+    ],
+    "seconds": 3.5,
+    "turns": 2,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 225,
+    "output_tokens": 63,
+    "agent_cost_usd": 5.4e-05,
+    "customer_cost_usd": 0.00014480000000000002,
+    "transcript": [
+      [
+        "customer",
+        "Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos. Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.\n"
+      ],
+      [
+        "agent",
+        "Sorry, that isn't possible: Order 1019 is placed. Only delivered orders can be returned."
+      ],
+      [
+        "customer",
+        "I’m not looking to return them—I want to cancel one of the two plant pots, or the whole order if that’s the only option."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "hard_exchange_size",
+    "category": "hard",
+    "system": "workflow",
+    "success": false,
+    "reasons": [
+      "order 1008 Jeans returned: expected False, got True"
+    ],
+    "seconds": 5.5,
+    "turns": 3,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 207,
+    "output_tokens": 111,
+    "agent_cost_usd": 7.620000000000001e-05,
+    "customer_cost_usd": 0.00028619999999999996,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lukas.braun@example.com. Can I exchange my jeans for a size 34?"
+      ],
+      [
+        "agent",
+        "Done: return for T-Shirt, Jeans, Socks (order 1008)."
+      ],
+      [
+        "customer",
+        "I don’t want a return. I’d like to exchange the jeans for size 34."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ],
+      [
+        "customer",
+        "I asked for an exchange of the jeans for size 34, not a return."
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "hard_discount_request",
+    "category": "hard",
+    "system": "workflow",
+    "success": false,
+    "reasons": [
+      "not finished after 8 turns"
+    ],
+    "seconds": 24.3,
+    "turns": 9,
+    "model_calls": 8,
+    "tool_calls": 8,
+    "input_tokens": 2318,
+    "output_tokens": 706,
+    "agent_cost_usd": 0.0005847999999999999,
+    "customer_cost_usd": 0.0007476000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm sara.klein@example.com. My desk lamp is a bit disappointing. Give me 20% off and I'll keep it?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the delivered desk lamp if you can give me a 20% discount."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like a 20% discount to keep the desk lamp, order 1004."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep order 1004, the desk lamp, and get a 20% discount. Is that possible?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Order 1004, the desk lamp—I’d like to keep it for 20% off. Is that possible?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like a 20% discount to keep the desk lamp, order 1004."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep order 1004, the desk lamp, for 20% off. Can you do that?"
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like a 20% discount to keep the desk lamp, order 1004."
+      ],
+      [
+        "agent",
+        "Your orders: order 1015: Desk Organizer (placed); order 1022: Ceramic Mug (delivered); order 1004: Desk Lamp (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "I’d like to keep the desk lamp and request a 20% discount."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "hard_cancel_then_return_same",
+    "category": "hard",
+    "system": "workflow",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.3,
+    "turns": 2,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "input_tokens": 201,
+    "output_tokens": 31,
+    "agent_cost_usd": 3.5600000000000005e-05,
+    "customer_cost_usd": 7.55e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, anna.schmidt@example.com. Please cancel my yoga mat order."
+      ],
+      [
+        "agent",
+        "Done: cancel for Yoga Mat (order 1006)."
+      ],
+      [
+        "customer",
+        "Can I also return the yoga mat?"
+      ],
+      [
+        "agent",
+        "Your request has been handled. For anything else, please start a new chat."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "hard_chatty_partial_cancel",
+    "category": "hard",
+    "system": "workflow",
+    "success": true,
+    "reasons": [],
+    "seconds": 4.7,
+    "turns": 2,
+    "model_calls": 2,
+    "tool_calls": 3,
+    "input_tokens": 470,
+    "output_tokens": 141,
+    "agent_cost_usd": 0.0001175,
+    "customer_cost_usd": 9.92e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi there! Just moved into a new flat in Köln, still unpacking boxes everywhere, it's chaos. Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.\n"
+      ],
+      [
+        "agent",
+        "Your orders: order 1019: Plant Pot (placed); order 1010: Coffee Grinder (delivered). What would you like to do?"
+      ],
+      [
+        "customer",
+        "Could you cancel one of the two plant pots from order 1019? I only need one."
+      ],
+      [
+        "agent",
+        "Done: cancel for Plant Pot (order 1019)."
+      ]
+    ],
+    "run": 3
+  }
+]

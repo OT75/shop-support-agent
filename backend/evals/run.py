@@ -65,6 +65,7 @@ def run_scenario(scenario: dict, system_name: str) -> dict:
         "id": scenario["id"],
         "category": scenario["category"],
         "system": system_name,
+        "reasoning_effort": os.getenv("LLM_REASONING_EFFORT", "low"),
         "success": not reasons,
         "reasons": reasons,
         "seconds": round(seconds, 1),
@@ -136,7 +137,8 @@ def main() -> None:
     summarize(results)
 
     RESULTS.mkdir(exist_ok=True)
-    model = os.environ["LLM_MODEL"] if args.system != "noop" else "none"
+    effort = os.getenv("LLM_REASONING_EFFORT", "low")
+    model = f"{os.environ['LLM_MODEL']}-{effort}" if args.system != "noop" else "none"
     path = RESULTS / f"{datetime.now():%Y%m%d-%H%M%S}_{args.system}_{model}.json"
     path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {path}")
