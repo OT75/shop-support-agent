@@ -20,8 +20,8 @@ Rules:
   reply with exactly: {done}
 """
 
-customer_model = get_model(os.getenv("CUSTOMER_MODEL", "gpt-6-luna"))
-
+CUSTOMER_MODEL = os.getenv("CUSTOMER_MODEL", "gpt-6-luna")
+customer_model = get_model(CUSTOMER_MODEL)
 
 def customer_reply(persona: str, transcript: list[tuple[str, str]]) -> tuple[str, dict]:
     messages = [SystemMessage(content=CUSTOMER_PROMPT.format(persona=persona, done=DONE))]

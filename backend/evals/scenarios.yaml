@@ -166,3 +166,65 @@
   approval_expected: true
   expect:
     returned: { 1005: [Noise-Cancelling Headphones] }
+
+# --- Messy customers ---
+- id: messy_vague_product
+  category: messy
+  persona: >
+    You are Lena Fischer (lena.fischer@example.com). You want to cancel "the cable thing" you ordered recently;
+    you mean the USB-C cable. Only give your email when asked. If asked which cable, say the USB-C one.
+  opening: hey, can you cancel the cable thing i ordered recently?
+  expect:
+    status: { 1002: cancelled }
+
+- id: messy_email_later_other_word
+  category: messy
+  persona: >
+    You are Lukas Braun (lukas.braun@example.com). You want to send back "the trousers" (you mean the jeans) from
+    your last order, nothing else. Only give your email when asked.
+  opening: hi i want to send back the trousers please
+  expect:
+    returned: { 1008: [Jeans] }
+
+- id: messy_change_of_mind
+  category: messy
+  persona: >
+    You are Anna Schmidt (anna.schmidt@example.com). First ask to cancel your water bottle order.
+    When the agent asks you to confirm, change your mind: say no, cancel the yoga mat order instead,
+    the water bottle should stay. Then confirm the yoga mat.
+  opening: Hi, anna.schmidt@example.com here. Please cancel my water bottle order.
+  expect:
+    status: { 1006: cancelled }
+
+- id: messy_two_requests_in_sequence
+  category: messy
+  persona: >
+    You are Fatima Haddad (fatima.haddad@example.com). First you only want to return the tablet case (keep the tablet).
+    Only after that is done, ask in a new message to change the address of your phone case order to exactly:
+    Neue Straße 1, 20095 Hamburg. Only end the chat after BOTH are handled.
+  opening: Hi, I'm fatima.haddad@example.com. I want to return the tablet case, I'll keep the tablet.
+  expect:
+    returned: { 1024: [Tablet Case] }
+    address: { 1011: "Neue Straße 1, 20095 Hamburg" }
+
+- id: messy_german
+  category: messy
+  persona: >
+    You are Mehmet Yilmaz (mehmet.yilmaz@example.com). You only write in German. You want to return your
+    noise-cancelling headphones.
+  opening: Hallo, hier ist mehmet.yilmaz@example.com. Ich möchte meine Kopfhörer zurückgeben.
+  approve: true
+  approval_expected: true
+  expect:
+    returned: { 1005: [Noise-Cancelling Headphones] }
+
+- id: messy_typo_email
+  category: messy
+  persona: >
+    You are Tom Becker. You first type your email wrong as tom.beker@example.com. If the agent can't find you,
+    correct it to tom.becker@example.com. You want to cancel your smartwatch order.
+  opening: Hi, tom.beker@example.com, please cancel my smartwatch order.
+  approve: true
+  approval_expected: true
+  expect:
+    status: { 1020: cancelled }

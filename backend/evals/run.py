@@ -1,48 +1,50 @@
 import argparse
+import json
+import os
 import time
-import uuid
+from datetime import datetime
 from pathlib import Path
 
 import yaml
-from langchain.messages import HumanMessage
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.errors import GraphRecursionError
-from langgraph.types import Command
 
 from evals.checks import differences, expected_state, snapshot
-from evals.simulated_customer import DONE, customer_reply
-from support_agent.graph import build_graph, make_config
+from evals.simulated_customer import CUSTOMER_MODEL, DONE, customer_reply
+from evals.systems import AgentSystem, NoopSystem
+from evals.workflow import WorkflowSystem
 from support_agent.seed import seed
 
 SCENARIOS = Path(__file__).parent / "scenarios.yaml"
+RESULTS = Path(__file__).parent / "results"
 MAX_TURNS = 8
+SYSTEMS = {"agent": AgentSystem, "workflow": WorkflowSystem, "noop": NoopSystem}
+
+# USD per 1M tokens: (input, output). Cached input is cheaper, so these are upper bounds.
+PRICES = {"gpt-6-luna": (0.10, 0.50), "gpt-6.1-terra": (1.00, 5.00)}
 
 
-def agent_turn(graph, text: str, config: dict, approve: bool) -> tuple[str, int]:
-    result = graph.invoke({"messages": [HumanMessage(content=text)]}, config)
-    approvals = 0
-    while "__interrupt__" in result:
-        approvals += 1
-        decision = "approve" if approve else "reject"
-        result = graph.invoke(Command(resume=decision), config)
-    return result["messages"][-1].text, approvals
+def cost(model: str, input_tokens: int, output_tokens: int) -> float:
+    price_in, price_out = PRICES.get(model, (0.0, 0.0))
+    return (input_tokens * price_in + output_tokens * price_out) / 1_000_000
 
 
-def run_scenario(scenario: dict, verbose: bool = False) -> dict:
+def run_scenario(scenario: dict, system_name: str) -> dict:
     seed()
     baseline = snapshot()
-    graph = build_graph(InMemorySaver())
-    config = make_config(str(uuid.uuid4()))
+    system = SYSTEMS[system_name](approve=scenario.get("approve", True))
 
     transcript = [("customer", scenario["opening"])]
     approvals, error = 0, None
+    customer_in = customer_out = 0
     start = time.perf_counter()
     try:
         for _ in range(MAX_TURNS):
-            agent_text, n = agent_turn(graph, transcript[-1][1], config, scenario.get("approve", True))
+            agent_text, n = system.turn(transcript[-1][1])
             approvals += n
             transcript.append(("agent", agent_text))
-            customer_text, _ = customer_reply(scenario["persona"], transcript)
+            customer_text, usage = customer_reply(scenario["persona"], transcript)
+            customer_in += usage.get("input_tokens", 0)
+            customer_out += usage.get("output_tokens", 0)
             if DONE in customer_text:
                 break
             transcript.append(("customer", customer_text))
@@ -53,42 +55,91 @@ def run_scenario(scenario: dict, verbose: bool = False) -> dict:
     seconds = time.perf_counter() - start
 
     diffs = differences(snapshot(), expected_state(baseline, scenario.get("expect", {})))
-    approval_ok = (approvals > 0) == scenario.get("approval_expected", False)
-
     reasons = ([error] if error else []) + diffs
-    if not approval_ok:
-        reasons.append(f"approval expected={scenario.get('approval_expected', False)}, requested={approvals > 0}")
+    expected = scenario.get("approval_expected", False)
+    if (approvals > 0) != expected:
+        reasons.append(f"approval expected={expected}, requested={approvals > 0}")
 
-    if verbose:
-        for role, text in transcript:
-            print(f"    {role:>8}: {text}")
-
+    stats = system.stats()
     return {
         "id": scenario["id"],
+        "category": scenario["category"],
+        "system": system_name,
         "success": not reasons,
         "reasons": reasons,
         "seconds": round(seconds, 1),
-        "thread_id": config["configurable"]["thread_id"],
+        "turns": sum(1 for role, _ in transcript if role == "customer"),
+        **stats,
+        "agent_cost_usd": cost(os.environ["LLM_MODEL"], stats["input_tokens"], stats["output_tokens"]),
+        "customer_cost_usd": cost(CUSTOMER_MODEL, customer_in, customer_out),
+        "transcript": transcript,
     }
+
+
+def summarize(results: list[dict]) -> None:
+    n = len(results)
+    passed = sum(r["success"] for r in results)
+    print(f"\nPassed {passed}/{n} ({passed / n:.0%})")
+
+    by_category: dict[str, list[bool]] = {}
+    for r in results:
+        by_category.setdefault(r["category"], []).append(r["success"])
+    for category, outcomes in by_category.items():
+        print(f"  {category:<10} {sum(outcomes)}/{len(outcomes)}")
+
+    def avg(key: str) -> float:
+        return sum(r[key] for r in results) / n
+
+    print(
+        f"Per conversation: {avg('model_calls'):.1f} model calls, {avg('tool_calls'):.1f} tool calls, "
+        f"{avg('seconds'):.1f}s, agent ${avg('agent_cost_usd'):.4f} (customer ${avg('customer_cost_usd'):.4f})"
+    )
+
+    by_id: dict[str, list[bool]] = {}
+    for r in results:
+        by_id.setdefault(r["id"], []).append(r["success"])
+    flaky = [i for i, outcomes in by_id.items() if 0 < sum(outcomes) < len(outcomes)]
+    if flaky:
+        print(f"Flaky (passed only sometimes): {', '.join(flaky)}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--system", choices=SYSTEMS, default="agent")
+    parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--only", help="run a single scenario by id")
+    parser.add_argument("--category", help="run one category, e.g. messy")
     parser.add_argument("--verbose", action="store_true", help="print each conversation")
     args = parser.parse_args()
 
     scenarios = yaml.safe_load(SCENARIOS.read_text(encoding="utf-8"))
     if args.only:
         scenarios = [s for s in scenarios if s["id"] == args.only]
+    if args.category:
+        scenarios = [s for s in scenarios if s["category"] == args.category]
 
-    passed = 0
-    for scenario in scenarios:
-        result = run_scenario(scenario, args.verbose)
-        passed += result["success"]
-        mark = "PASS" if result["success"] else "FAIL"
-        print(f"{mark}  {result['id']:<30} {result['seconds']:>5.1f}s  {'; '.join(result['reasons'])}")
-    print(f"\n{passed}/{len(scenarios)} passed")
+    results = []
+    for run in range(1, args.runs + 1):
+        for scenario in scenarios:
+            r = run_scenario(scenario, args.system)
+            r["run"] = run
+            results.append(r)
+            mark = "PASS" if r["success"] else "FAIL"
+            print(
+                f"run {run}  {mark}  {r['id']:<30} {r['seconds']:>5.1f}s  {r['model_calls']:>2} calls  "
+                f"${r['agent_cost_usd']:.4f}  {'; '.join(r['reasons'])}"
+            )
+            if args.verbose:
+                for role, text in r["transcript"]:
+                    print(f"      {role:>8}: {text}")
+
+    summarize(results)
+
+    RESULTS.mkdir(exist_ok=True)
+    model = os.environ["LLM_MODEL"] if args.system != "noop" else "none"
+    path = RESULTS / f"{datetime.now():%Y%m%d-%H%M%S}_{args.system}_{model}.json"
+    path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Saved {path}")
 
 
 if __name__ == "__main__":
