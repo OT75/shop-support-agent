@@ -8,6 +8,22 @@ from datetime import date
 def _eur(cents: int) -> str:  # _ means its an internal helper and not a tool
     return f"€{cents // 100}.{cents % 100:02d}"
 
+
+def refund_cents(order_id: int, item_id: int | None = None) -> int:
+    query = (
+        "SELECT price_cents, quantity FROM order_items "
+        "WHERE order_id = %s AND returned = FALSE"
+    )
+    params = [order_id]
+    if item_id is not None:
+        query += " AND id = %s"
+        params.append(item_id)
+    with get_connection() as conn:
+        rows = conn.execute(query, params).fetchall()
+    return sum(r["price_cents"] * r["quantity"] for r in rows)
+
+    
+
 @tool # Turns a Function to a LangChain Tool
 def find_customer(email: str) -> dict:
     """Look up a customer by email and list their orders.
