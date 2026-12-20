@@ -1,7 +1,10 @@
 from langchain.messages import AIMessage, HumanMessage, ToolMessage
 
-from support_agent.graph import graph
+import sys
+import uuid
 
+from support_agent.db import get_checkpointer
+from support_agent.graph import build_graph
 
 def show(message) -> None:
     if isinstance(message, AIMessage):
@@ -13,22 +16,27 @@ def show(message) -> None:
         print(f"  ← tool result: {message.content}")
 
 def main() -> None:
-    history = []
-    print("Kleinkram support. Type 'quit' to exit.")
+    graph = build_graph(get_checkpointer())
+    thread_id = sys.argv[1] if len(sys.argv) > 1 else str(uuid.uuid4())
+    print(f"Kleinkram support. Thread: {thread_id}")
+    print("Type '/new' for a new conversation, 'quit' to exit.")
+
     while True:
         text = input("\nYou: ").strip()
         if text.lower() in {"quit", "exit"}:
             break
+        if text == "/new":
+            thread_id = str(uuid.uuid4())
+            print(f"New thread: {thread_id}")
+            continue
 
-        history.append(HumanMessage(content=text))
-        printed = len(history)
-
-        for state in graph.stream({"messages": history}, stream_mode="values"):
-            for message in state["messages"][printed:]:
-                show(message)
-            printed = len(state["messages"])
-
-        history = state["messages"]
+        config = {"configurable": {"thread_id": thread_id}}
+        for update in graph.stream(
+            {"messages": [HumanMessage(content=text)]}, config, stream_mode="updates"
+        ):
+            for node_output in update.values():
+                for message in node_output.get("messages", []):
+                    show(message)
 
 
 if __name__ == "__main__":
