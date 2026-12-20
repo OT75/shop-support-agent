@@ -22,7 +22,7 @@ def refund_cents(order_id: int, item_id: int | None = None) -> int:
         rows = conn.execute(query, params).fetchall()
     return sum(r["price_cents"] * r["quantity"] for r in rows)
 
-    
+
 
 @tool # Turns a Function to a LangChain Tool
 def find_customer(email: str) -> dict:
@@ -100,7 +100,9 @@ def get_order(order_id: int) -> dict:
 
 @tool
 def cancel_order(order_id: int) -> dict:
-    """Cancel an order. Only call this after the customer has explicitly confirmed."""
+    """Cancel an order. Only call this after the customer has explicitly confirmed. 
+    Refunds over €100 are fine to request:
+    the system pauses for human approval automatically."""
     with get_connection() as conn:
         cur = conn.execute(
             "UPDATE orders SET status = 'cancelled' WHERE id = %s", (order_id,)
@@ -125,7 +127,8 @@ def change_address(order_id: int, new_address: str) -> dict:
 @tool
 def return_item(order_id: int, item_id: int) -> dict:
     """Return one item (a whole order line) from an order. Get the item_id from get_order first.
-    Only call this after the customer has explicitly confirmed."""
+    Only call this after the customer has explicitly confirmed. Refunds over €100 are fine to request:
+    the system pauses for human approval automatically."""
     with get_connection() as conn:
         row = conn.execute(
             "UPDATE order_items SET returned = TRUE "
@@ -151,19 +154,7 @@ def calculate_refund(order_id: int, item_id: int | None = None) -> dict:
     cancelling the whole order (all lines not yet returned). Use this to tell the customer
     the amount before they confirm.
     """
-    query = (
-        "SELECT price_cents, quantity FROM order_items "
-        "WHERE order_id = %s AND returned = FALSE"
-    )
-    params = [order_id]
-    if item_id is not None:
-        query += " AND id = %s"
-        params.append(item_id)
-
-    with get_connection() as conn:
-        rows = conn.execute(query, params).fetchall()
-    if not rows:
+    cents = refund_cents(order_id, item_id)
+    if cents == 0:
         return {"error": "No refundable items found for this order/item"}
-
-    cents = sum(r["price_cents"] * r["quantity"] for r in rows)
     return {"order_id": order_id, "item_id": item_id, "refund": _eur(cents)}
