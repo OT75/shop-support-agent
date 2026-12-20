@@ -5,3 +5,4 @@ python-dotenv
 pytest
 langchain-openai>=1.6.3,<2
 langgraph-checkpoint-postgres
+pyyaml
