@@ -4,8 +4,9 @@ import sys
 import uuid
 
 from support_agent.db import get_checkpointer
-from support_agent.graph import build_graph
+from langgraph.errors import GraphRecursionError
 
+from support_agent.graph import build_graph, make_config
 from langgraph.types import Command
 
 def show(message) -> None:
@@ -28,8 +29,6 @@ def run(graph, payload, config) -> dict | None:
     return None
 
 
-    
-
 def main() -> None:
     graph = build_graph(get_checkpointer())
     thread_id = sys.argv[1] if len(sys.argv) > 1 else str(uuid.uuid4())
@@ -45,17 +44,22 @@ def main() -> None:
             print(f"New thread: {thread_id}")
             continue
 
-        config = {"configurable": {"thread_id": thread_id}}
-        pending = run(graph, {"messages": [HumanMessage(content=text)]}, config)
-        while pending:
-            for r in pending["refunds"]:
-                print(
-                    f"  ⏸ APPROVAL NEEDED: {r['tool']} {r['args']} → refund {r['refund']} "
-                    f"(customer {pending['customer_id']})"
-                )
-            answer = input("  Approve? [y/n]: ").strip().lower()
-            decision = "approve" if answer == "y" else "reject"
-            pending = run(graph, Command(resume=decision), config)
+        config = make_config(thread_id)
+        try:
+            pending = run(graph, {"messages": [HumanMessage(content=text)]}, config)
+            while pending:
+                for r in pending["refunds"]:
+                    print(
+                        f"  ⏸ APPROVAL NEEDED: {r['tool']} {r['args']} → refund {r['refund']} "
+                        f"(customer {pending['customer_id']})"
+                    )
+                answer = input("  Approve? [y/n]: ").strip().lower()
+                decision = "approve" if answer == "y" else "reject"
+                pending = run(graph, Command(resume=decision), config)
+        except GraphRecursionError:
+            print("Agent: Sorry, this is taking longer than it should. I'm passing you to a human colleague.")
+            thread_id = str(uuid.uuid4())
+            print(f"  (step limit reached, new thread: {thread_id})")
 
 
 if __name__ == "__main__":

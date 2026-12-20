@@ -30,7 +30,11 @@ TOOLS = [find_customer, get_order, calculate_refund, cancel_order, change_addres
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 
 APPROVAL_LIMIT_CENTS = 10_000
+MAX_STEPS = 20
 
+
+def make_config(thread_id: str) -> dict:
+    return {"configurable": {"thread_id": thread_id}, "recursion_limit": MAX_STEPS}
 
 def pending_refunds(state: State) -> list[dict]:
     customer_id = state.get("customer_id")
