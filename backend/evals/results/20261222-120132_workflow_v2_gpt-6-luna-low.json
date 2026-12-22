@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cancel_simple",
+    "category": "single",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 8.9,
+    "turns": 2,
+    "model_calls": 2,
+    "tool_calls": 8,
+    "input_tokens": 1379,
+    "output_tokens": 134,
+    "agent_cost_usd": 0.0002049,
+    "customer_cost_usd": 5.16e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, I'm lena.fischer@example.com. Please cancel my USB-C cable order."
+      ],
+      [
+        "agent",
+        "I can do this for you: cancel order 1002 (refund €19.98). Shall I go ahead?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Done: cancel order 1002 (refund €19.98).\nIs there anything else?"
+      ]
+    ],
+    "run": 1
+  }
+]

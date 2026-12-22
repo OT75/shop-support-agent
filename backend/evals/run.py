@@ -14,10 +14,13 @@ from evals.systems import AgentSystem, NoopSystem
 from evals.workflow import WorkflowSystem
 from support_agent.seed import seed
 
+from evals.workflow_v2 import WorkflowV2System
+
+
 SCENARIOS = Path(__file__).parent / "scenarios.yaml"
 RESULTS = Path(__file__).parent / "results"
 MAX_TURNS = 8
-SYSTEMS = {"agent": AgentSystem, "workflow": WorkflowSystem, "noop": NoopSystem}
+SYSTEMS = {"agent": AgentSystem, "workflow": WorkflowSystem, "workflow_v2": WorkflowV2System, "noop": NoopSystem}
 
 # USD per 1M tokens: (input, output). Cached input is cheaper, so these are upper bounds.
 PRICES = {"gpt-6-luna": (0.10, 0.50), "gpt-6.1-terra": (1.00, 5.00)}
