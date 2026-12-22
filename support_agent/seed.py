@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 
 from support_agent.db import get_connection
-
+import sys
 SCHEMA = """
 DROP TABLE IF EXISTS order_items, orders, customers;
 
@@ -107,6 +107,15 @@ def seed() -> None:
             insert_data(cur)
 
 
+def is_seeded() -> bool:
+    with get_connection() as conn:
+        row = conn.execute("SELECT to_regclass('public.orders') AS t").fetchone()
+    return row["t"] is not None
+
+
 if __name__ == "__main__":
-    seed()
-    print("Seeded database")
+    if "--if-empty" in sys.argv and is_seeded():
+        print("Database already seeded")
+    else:
+        seed()
+        print("Seeded database")
