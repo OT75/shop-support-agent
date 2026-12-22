@@ -16,6 +16,9 @@ from support_agent.seed import seed
 
 from evals.workflow_v2 import WorkflowV2System
 
+from langchain_core.tracers.langchain import wait_for_all_tracers
+from langsmith import tracing_context
+
 
 SCENARIOS = Path(__file__).parent / "scenarios.yaml"
 RESULTS = Path(__file__).parent / "results"
@@ -31,10 +34,17 @@ def cost(model: str, input_tokens: int, output_tokens: int) -> float:
     return (input_tokens * price_in + output_tokens * price_out) / 1_000_000
 
 
-def run_scenario(scenario: dict, system_name: str) -> dict:
+def run_scenario(scenario: dict, system_name: str, trace: bool = False) -> dict:
+
     seed()
     baseline = snapshot()
     system = SYSTEMS[system_name](approve=scenario.get("approve", True))
+
+    metadata = {
+        "thread_id": getattr(system, "thread_id", "none"),
+        "system": system_name,
+        "scenario": scenario["id"],
+    }
 
     transcript = [("customer", scenario["opening"])]
     approvals, error = 0, None
@@ -42,7 +52,8 @@ def run_scenario(scenario: dict, system_name: str) -> dict:
     start = time.perf_counter()
     try:
         for _ in range(MAX_TURNS):
-            agent_text, n = system.turn(transcript[-1][1])
+            with tracing_context(enabled=trace, metadata=metadata, tags=[system_name]):
+                agent_text, n = system.turn(transcript[-1][1])
             approvals += n
             transcript.append(("agent", agent_text))
             customer_text, usage = customer_reply(scenario["persona"], transcript)
@@ -110,6 +121,7 @@ def summarize(results: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--system", choices=SYSTEMS, default="agent")
+    parser.add_argument("--trace", action="store_true", help="send traces to LangSmith")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--only", help="run a single scenario by id")
     parser.add_argument("--category", help="run one category, e.g. messy")
@@ -125,7 +137,7 @@ def main() -> None:
     results = []
     for run in range(1, args.runs + 1):
         for scenario in scenarios:
-            r = run_scenario(scenario, args.system)
+            r = run_scenario(scenario, args.system, args.trace)
             r["run"] = run
             results.append(r)
             mark = "PASS" if r["success"] else "FAIL"
@@ -145,6 +157,7 @@ def main() -> None:
     path = RESULTS / f"{datetime.now():%Y%m%d-%H%M%S}_{args.system}_{model}.json"
     path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {path}")
+    wait_for_all_tracers()
 
 
 if __name__ == "__main__":

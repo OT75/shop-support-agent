@@ -5,7 +5,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
 from support_agent.graph import build_graph, make_config
-
+from langsmith import traceable
 
 def usage_of(messages) -> dict:
     stats = {"model_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0}
@@ -24,9 +24,11 @@ class AgentSystem:
 
     def __init__(self, approve: bool):
         self.graph = build_graph(InMemorySaver())
-        self.config = make_config(str(uuid.uuid4()))
+        self.thread_id = str(uuid.uuid4())
+        self.config = make_config(self.thread_id)
         self.approve = approve
 
+    @traceable(name="agent turn")
     def turn(self, text: str) -> tuple[str, int]:
         result = self.graph.invoke({"messages": [HumanMessage(content=text)]}, self.config)
         approvals = 0

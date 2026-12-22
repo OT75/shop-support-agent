@@ -11,6 +11,10 @@ from support_agent.llm import get_model
 from support_agent.policy import check_cancel, check_change_address, check_return
 from support_agent.tools import cancel_order, change_address, find_customer, get_order, return_item
 
+import uuid
+
+from langsmith import traceable
+
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -56,7 +60,10 @@ class WorkflowV2System:
         self.orders: list[dict] = []
         self.pending: list[tuple] = []
         self.usage = {"model_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0}
+        self.thread_id = str(uuid.uuid4())     
 
+
+    @traceable(name="workflow turn")          
     def turn(self, text: str) -> tuple[str, int]:
         self.history.append(f"Customer: {text}")
         reply, approvals = self._handle(text)

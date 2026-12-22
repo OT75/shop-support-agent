@@ -4,6 +4,10 @@ from langchain.messages import AIMessage, HumanMessage, SystemMessage
 
 from support_agent.llm import get_model
 
+from langsmith import tracing_context
+
+
+
 DONE = "###DONE###"
 
 CUSTOMER_PROMPT = """You are role-playing a customer of Kleinkram Shop, chatting with its support agent.
@@ -30,5 +34,8 @@ def customer_reply(persona: str, transcript: list[tuple[str, str]]) -> tuple[str
             messages.append(AIMessage(content=text))
         else:
             messages.append(HumanMessage(content=text))
-    reply = customer_model.invoke(messages)
+    with tracing_context(enabled=False):
+        reply = customer_model.invoke(messages)
     return reply.text.strip(), reply.usage_metadata or {}
+
+    

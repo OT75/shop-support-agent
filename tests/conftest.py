@@ -2,6 +2,9 @@ import pytest
 
 from support_agent.db import get_connection
 from support_agent.seed import seed
+import os
+
+os.environ["LANGSMITH_TRACING"] = "false"
 
 
 @pytest.fixture(autouse=True)

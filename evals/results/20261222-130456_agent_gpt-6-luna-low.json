@@ -1,0 +1,37 @@
+[
+  {
+    "id": "fresh_three_requests",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 18.5,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 10,
+    "input_tokens": 9262,
+    "output_tokens": 404,
+    "agent_cost_usd": 0.0011282,
+    "customer_cost_usd": 0.000106,
+    "transcript": [
+      [
+        "customer",
+        "Hi, fatima.haddad@example.com. Cancel my phone case, and I want to send back the notebook set and the tablet case."
+      ],
+      [
+        "agent",
+        "I found the phone case in order 1011, the notebook set in order 1012, and the tablet case in order 1024. The phone case order can be cancelled for a €15.00 refund, and both delivered items are eligible for return: €12.50 for the notebook set and €29.00 for the tablet case.\n\nPlease confirm that you want me to cancel order 1011 and return the notebook set and tablet case."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Done: order 1011 was cancelled, and the Notebook Set and Tablet Case were returned. The refunds are €15.00, €12.50, and €29.00 respectively, to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 1
+  }
+]

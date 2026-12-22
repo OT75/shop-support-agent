@@ -9,6 +9,11 @@ from langgraph.errors import GraphRecursionError
 from support_agent.graph import build_graph, make_config
 from langgraph.types import Command
 
+from langchain_core.tracers.langchain import wait_for_all_tracers
+
+
+
+
 def show(message) -> None:
     if isinstance(message, AIMessage):
         for call in message.tool_calls:
@@ -60,6 +65,7 @@ def main() -> None:
             print("Agent: Sorry, this is taking longer than it should. I'm passing you to a human colleague.")
             thread_id = str(uuid.uuid4())
             print(f"  (step limit reached, new thread: {thread_id})")
+    wait_for_all_tracers()   
 
 
 if __name__ == "__main__":
