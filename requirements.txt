@@ -1,8 +1,9 @@
 langgraph>=1.2,<2
 langchain>=1.0,<2
-psycopg[binary]
+psycopg[binary,pool]
 python-dotenv
 pytest
 langchain-openai>=1.6.3,<2
 langgraph-checkpoint-postgres
 pyyaml
+fastapi[standard]

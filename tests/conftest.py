@@ -5,7 +5,7 @@ from support_agent.seed import seed
 import os
 
 os.environ["LANGSMITH_TRACING"] = "false"
-
+os.environ["STAFF_TOKEN"] = "test-token"
 
 @pytest.fixture(autouse=True)
 def fresh_db():
