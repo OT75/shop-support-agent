@@ -39,6 +39,10 @@ UNSUPPORTED = (
     "I can only cancel whole orders, return whole order lines and change shipping addresses. "
     "Anything else, such as exchanges or discounts, isn't possible."
 )
+INFO = (
+    "If a cancellation or return is possible, you get back exactly the amount shown. "
+    "If you'd like to change something, just tell me what."
+)
 
 
 class WorkflowV2System:
@@ -76,7 +80,7 @@ class WorkflowV2System:
 
         self.pending = []
         if not form.changes:
-            return f"These are your orders:\n{self._summary()}\nWhat would you like to change, if anything?", 0
+            return f"These are your orders:\n{self._summary()}\n{INFO}", 0
 
         messages = []
         for change in form.changes:
@@ -155,7 +159,10 @@ class WorkflowV2System:
     def _summary(self) -> str:
         return "\n".join(
             f"- Order {o['id']} ({o['status']}): "
-            + ", ".join(f"{i['quantity']}x {i['product']} ({i['line_total']})" for i in o["items"])
+            + ", ".join(
+                f"{i['quantity']}x {i['product']} ({i['line_total']}{', already returned' if i['returned'] else ''})"
+                for i in o["items"]
+            )
             for o in self.orders
         )
 

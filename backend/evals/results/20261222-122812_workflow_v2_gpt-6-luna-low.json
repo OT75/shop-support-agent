@@ -1,0 +1,83 @@
+[
+  {
+    "id": "info_only",
+    "category": "info",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.4,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 565,
+    "output_tokens": 38,
+    "agent_cost_usd": 7.55e-05,
+    "customer_cost_usd": 4.18e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com here. What's the status of my orders, and what would I get back for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nIf a cancellation or return is possible, you get back exactly the amount shown. If you'd like to change something, just tell me what."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "info_only",
+    "category": "info",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 2.2,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 565,
+    "output_tokens": 46,
+    "agent_cost_usd": 7.95e-05,
+    "customer_cost_usd": 4.28e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com here. What's the status of my orders, and what would I get back for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nIf a cancellation or return is possible, you get back exactly the amount shown. If you'd like to change something, just tell me what."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "info_only",
+    "category": "info",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 2.8,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 565,
+    "output_tokens": 37,
+    "agent_cost_usd": 7.5e-05,
+    "customer_cost_usd": 4.48e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com here. What's the status of my orders, and what would I get back for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nIf a cancellation or return is possible, you get back exactly the amount shown. If you'd like to change something, just tell me what."
+      ]
+    ],
+    "run": 3
+  }
+]

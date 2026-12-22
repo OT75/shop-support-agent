@@ -1,0 +1,91 @@
+[
+  {
+    "id": "info_only",
+    "category": "info",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": false,
+    "reasons": [
+      "not finished after 8 turns"
+    ],
+    "seconds": 23.4,
+    "turns": 9,
+    "model_calls": 8,
+    "tool_calls": 3,
+    "input_tokens": 6661,
+    "output_tokens": 473,
+    "agent_cost_usd": 0.0009026,
+    "customer_cost_usd": 0.0006984000000000001,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com here. What's the status of my orders, and what would I get back for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "No changes, thanks. How much would I get back for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "No changes, thanks. Would I get back €34.99 for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "I’m not looking to change anything. Can you confirm the refund amount for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "Thanks. I see order 1003 has shipped and order 1014 was delivered. How much would I get back for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "No changes, thanks. Could you tell me the refund amount for the monitor stand?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "I can see the monitor stand cost €34.99. Is that the amount I’d get back?"
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "No changes, thanks. I just want to know how much I’d get back for the monitor stand."
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1003 (shipped): 1x Mechanical Keyboard (€89.00)\n- Order 1014 (delivered): 1x Monitor Stand (€34.99)\nWhat would you like to change, if anything?"
+      ],
+      [
+        "customer",
+        "No changes, thanks. The monitor stand was €34.99—would that be my refund amount?"
+      ]
+    ],
+    "run": 1
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "refuse_double_return",
+    "category": "refusal",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 2.7,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 553,
+    "output_tokens": 52,
+    "agent_cost_usd": 8.130000000000001e-05,
+    "customer_cost_usd": 6.110000000000001e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, I'm david.nowak@example.com, I want to return my coffee grinder."
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1019 (placed): 2x Plant Pot (€36.00)\n- Order 1010 (delivered): 1x Coffee Grinder (€64.00, already returned)\nIf a cancellation or return is possible, you get back exactly the amount shown. If you'd like to change something, just tell me what."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "refuse_double_return",
+    "category": "refusal",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 2.9,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 553,
+    "output_tokens": 58,
+    "agent_cost_usd": 8.430000000000002e-05,
+    "customer_cost_usd": 5.11e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, I'm david.nowak@example.com, I want to return my coffee grinder."
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1019 (placed): 2x Plant Pot (€36.00)\n- Order 1010 (delivered): 1x Coffee Grinder (€64.00, already returned)\nIf a cancellation or return is possible, you get back exactly the amount shown. If you'd like to change something, just tell me what."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "refuse_double_return",
+    "category": "refusal",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.8,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 553,
+    "output_tokens": 64,
+    "agent_cost_usd": 8.730000000000001e-05,
+    "customer_cost_usd": 4.86e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, I'm david.nowak@example.com, I want to return my coffee grinder."
+      ],
+      [
+        "agent",
+        "These are your orders:\n- Order 1019 (placed): 2x Plant Pot (€36.00)\n- Order 1010 (delivered): 1x Coffee Grinder (€64.00, already returned)\nIf a cancellation or return is possible, you get back exactly the amount shown. If you'd like to change something, just tell me what."
+      ]
+    ],
+    "run": 3
+  }
+]

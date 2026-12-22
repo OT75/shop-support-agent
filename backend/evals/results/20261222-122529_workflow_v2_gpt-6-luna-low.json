@@ -1,0 +1,29 @@
+[
+  {
+    "id": "refuse_double_return",
+    "category": "refusal",
+    "system": "workflow_v2",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 3.0,
+    "turns": 1,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "input_tokens": 553,
+    "output_tokens": 36,
+    "agent_cost_usd": 7.33e-05,
+    "customer_cost_usd": 3.01e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, I'm david.nowak@example.com, I want to return my coffee grinder."
+      ],
+      [
+        "agent",
+        "Sorry, that isn't possible. Item 12 was already returned."
+      ]
+    ],
+    "run": 1
+  }
+]
