@@ -1,0 +1,46 @@
+name: Eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Which system to test
+        type: choice
+        options: [agent, workflow_v2]
+        default: agent
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: shop
+          POSTGRES_PASSWORD: shop
+          POSTGRES_DB: shop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U shop"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://shop:shop@localhost:5432/shop
+      LLM_MODEL: gpt-6-luna
+      LLM_REASONING_EFFORT: low
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m evals.run --system ${{ inputs.system }} --min-pass 0.9
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/

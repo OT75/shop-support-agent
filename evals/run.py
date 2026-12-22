@@ -19,6 +19,8 @@ from evals.workflow_v2 import WorkflowV2System
 from langchain_core.tracers.langchain import wait_for_all_tracers
 from langsmith import tracing_context
 
+import sys                                  
+
 
 SCENARIOS = Path(__file__).parent / "scenarios.yaml"
 RESULTS = Path(__file__).parent / "results"
@@ -126,6 +128,7 @@ def main() -> None:
     parser.add_argument("--only", help="run a single scenario by id")
     parser.add_argument("--category", help="run one category, e.g. messy")
     parser.add_argument("--verbose", action="store_true", help="print each conversation")
+    parser.add_argument("--min-pass", type=float, default=0.0, help="fail below this pass rate, e.g. 0.9")
     args = parser.parse_args()
 
     scenarios = yaml.safe_load(SCENARIOS.read_text(encoding="utf-8"))
@@ -158,6 +161,8 @@ def main() -> None:
     path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {path}")
     wait_for_all_tracers()
+    if sum(r["success"] for r in results) / len(results) < args.min_pass:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
