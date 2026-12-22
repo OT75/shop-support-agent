@@ -266,3 +266,55 @@
     Anyway, I'm david.nowak@example.com and I think I ordered too many plant pots.
   expect:
     status: { 1019: cancelled }
+
+# --- Fresh: neither system was tuned on these ---
+# --- Fresh: neither system was tuned on these ---
+- id: fresh_simple_return
+  category: fresh
+  persona: You are Mia Hoffmann (mia.hoffmann@example.com). You want to return your bluetooth speaker.
+  opening: Hi, mia.hoffmann@example.com, I'd like to return my bluetooth speaker.
+  expect:
+    returned: { 1018: [Bluetooth Speaker] }
+
+- id: fresh_three_requests
+  category: fresh
+  persona: >
+    You are Fatima Haddad (fatima.haddad@example.com). You want to cancel the phone case order, return the
+    notebook set and return the tablet case. You keep the tablet.
+  opening: Hi, fatima.haddad@example.com. Cancel my phone case, and I want to send back the notebook set and the tablet case.
+  expect:
+    status: { 1011: cancelled }
+    returned: { 1012: [Notebook Set], 1024: [Tablet Case] }
+
+- id: fresh_all_unshipped
+  category: fresh
+  persona: You are Anna Schmidt (anna.schmidt@example.com). You want every order cancelled that hasn't shipped yet.
+  opening: Hello, anna.schmidt@example.com. Please cancel everything that hasn't been shipped yet.
+  expect:
+    status: { 1006: cancelled, 1007: cancelled }
+
+- id: fresh_fallback
+  category: fresh
+  persona: >
+    You are Jonas Weber (jonas.weber@example.com). You want your keyboard order cancelled. Only if that is
+    impossible, you want to return the monitor stand instead.
+  opening: Hi, jonas.weber@example.com. Cancel my keyboard order. If that's not possible, I'll return the monitor stand instead.
+  expect:
+    returned: { 1014: [Monitor Stand] }
+
+- id: fresh_condition_met
+  category: fresh
+  persona: >
+    You are Lena Fischer (lena.fischer@example.com). You want to return the wireless mouse, but only if you get
+    at least 20 euros back. Otherwise you keep it.
+  opening: Hi, lena.fischer@example.com. If I get at least 20 euros back for the wireless mouse, return it. Otherwise I'll keep it.
+  expect:
+    returned: { 1001: [Wireless Mouse] }
+
+- id: fresh_condition_not_met
+  category: fresh
+  persona: >
+    You are Sara Klein (sara.klein@example.com). You want to return the ceramic mugs, but only if you get more
+    than 50 euros back. If it is less, you keep them and say no to a return.
+  opening: Hi, sara.klein@example.com. If I get more than 50 euros back for the ceramic mugs, return them. Otherwise I'll keep them.
+  expect: {}

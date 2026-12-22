@@ -1,0 +1,608 @@
+[
+  {
+    "id": "fresh_simple_return",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.9,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 7090,
+    "output_tokens": 172,
+    "agent_cost_usd": 0.000795,
+    "customer_cost_usd": 5.5700000000000005e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, mia.hoffmann@example.com, I'd like to return my bluetooth speaker."
+      ],
+      [
+        "agent",
+        "Your Bluetooth Speaker is eligible for return. I’ll return the speaker from order 1018 and refund €45.00 to your original payment method. Please confirm if you’d like me to proceed."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your Bluetooth Speaker return is complete, and a €45.00 refund will be sent to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "fresh_three_requests",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 13.8,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 10,
+    "input_tokens": 9450,
+    "output_tokens": 464,
+    "agent_cost_usd": 0.001177,
+    "customer_cost_usd": 7.7e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, fatima.haddad@example.com. Cancel my phone case, and I want to send back the notebook set and the tablet case."
+      ],
+      [
+        "agent",
+        "I can cancel the Phone Case order (#1011) for a €15.00 refund, and return the Notebook Set from order #1012 (€12.50) and the Tablet Case from order #1024 (€29.00). The notebook order is on day 30, which is still within the return window.\n\nPlease confirm that you want me to do all three."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Done: the Phone Case order was cancelled, and the Notebook Set and Tablet Case were returned. Refunds of €15.00, €12.50, and €29.00 were processed to your original payment method; they should arrive within 5–7 business days."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "fresh_all_unshipped",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 12.8,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 7,
+    "input_tokens": 8286,
+    "output_tokens": 344,
+    "agent_cost_usd": 0.0010006,
+    "customer_cost_usd": 7.22e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, anna.schmidt@example.com. Please cancel everything that hasn't been shipped yet."
+      ],
+      [
+        "agent",
+        "I found two unshipped orders that can be cancelled: **1007 (Water Bottle)** for **€14.50** and **1006 (Yoga Mat)** for **€29.90**. I’ll cancel both and refund **€44.40** to your original payment method. Would you like me to proceed?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Both orders **1007** and **1006** have been cancelled. The total refund of **€44.40** will go to your original payment method within **5–7 business days**."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "fresh_fallback",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.7,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 7779,
+    "output_tokens": 218,
+    "agent_cost_usd": 0.0008869000000000001,
+    "customer_cost_usd": 6.75e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com. Cancel my keyboard order. If that's not possible, I'll return the monitor stand instead."
+      ],
+      [
+        "agent",
+        "The keyboard order has already shipped, so it can’t be cancelled. You can return the monitor stand: it’s within the 30-day return window, and the refund would be €34.99. Would you like me to start the return?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your return for the monitor stand is processed, with a refund of €34.99 to your original payment method. It should arrive within 5–7 business days."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "fresh_condition_met",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.2,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 7339,
+    "output_tokens": 164,
+    "agent_cost_usd": 0.0008159,
+    "customer_cost_usd": 7.01e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lena.fischer@example.com. If I get at least 20 euros back for the wireless mouse, return it. Otherwise I'll keep it."
+      ],
+      [
+        "agent",
+        "The wireless mouse is eligible for return, and the refund would be €24.99. I’ll return the mouse for you—please confirm by replying **yes**."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "The wireless mouse return is processed, and €24.99 will be refunded to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "fresh_condition_not_met",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 6.7,
+    "turns": 1,
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 4554,
+    "output_tokens": 110,
+    "agent_cost_usd": 0.0005104,
+    "customer_cost_usd": 3.490000000000001e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, sara.klein@example.com. If I get more than 50 euros back for the ceramic mugs, return them. Otherwise I'll keep them."
+      ],
+      [
+        "agent",
+        "The ceramic mugs are from order 1022, and returning the whole line would refund €44.00. That’s not more than €50, so I won’t return them."
+      ]
+    ],
+    "run": 1
+  },
+  {
+    "id": "fresh_simple_return",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.4,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 7086,
+    "output_tokens": 169,
+    "agent_cost_usd": 0.0007931,
+    "customer_cost_usd": 7.47e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, mia.hoffmann@example.com, I'd like to return my bluetooth speaker."
+      ],
+      [
+        "agent",
+        "Your Bluetooth speaker is eligible for return. I’ll return the speaker from order 1018 and refund €45.00 to your original payment method. Please confirm by replying **yes**."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your Bluetooth speaker return is processed, and a €45.00 refund will go to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "fresh_three_requests",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 14.4,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 10,
+    "input_tokens": 9274,
+    "output_tokens": 402,
+    "agent_cost_usd": 0.0011284,
+    "customer_cost_usd": 9.54e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, fatima.haddad@example.com. Cancel my phone case, and I want to send back the notebook set and the tablet case."
+      ],
+      [
+        "agent",
+        "I can cancel order 1011 (Phone Case) for a €15.00 refund. The Tablet Case in order 1024 and Notebook Set in order 1012 are both eligible to return, for refunds of €29.00 and €12.50 respectively.\n\nPlease confirm that you want me to cancel the Phone Case order and return both items."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Done: order 1011 was cancelled, and the Tablet Case and Notebook Set were returned. Refunds of €15.00, €29.00, and €12.50 will be sent to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "fresh_all_unshipped",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 14.2,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 7,
+    "input_tokens": 8314,
+    "output_tokens": 335,
+    "agent_cost_usd": 0.0009989,
+    "customer_cost_usd": 6.41e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, anna.schmidt@example.com. Please cancel everything that hasn't been shipped yet."
+      ],
+      [
+        "agent",
+        "I found two unshipped orders: #1007 (Water Bottle) and #1006 (Yoga Mat). I’ll cancel both; the refunds would be €14.50 and €29.90, respectively. Please confirm by replying **yes**."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Both orders #1007 and #1006 have been cancelled. Refunds of €14.50 and €29.90 will go to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "fresh_fallback",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 10.8,
+    "turns": 2,
+    "model_calls": 5,
+    "tool_calls": 4,
+    "input_tokens": 6255,
+    "output_tokens": 197,
+    "agent_cost_usd": 0.000724,
+    "customer_cost_usd": 8.55e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com. Cancel my keyboard order. If that's not possible, I'll return the monitor stand instead."
+      ],
+      [
+        "agent",
+        "The keyboard order has already shipped, so it can’t be cancelled. The monitor stand was delivered 25 days ago, so it’s eligible for return. I can return the whole monitor stand line for a €34.99 refund to your original payment method. Would you like me to do that?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "The monitor stand return is processed, and a €34.99 refund will go to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "fresh_condition_met",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.3,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 7341,
+    "output_tokens": 169,
+    "agent_cost_usd": 0.0008186000000000001,
+    "customer_cost_usd": 6.57e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lena.fischer@example.com. If I get at least 20 euros back for the wireless mouse, return it. Otherwise I'll keep it."
+      ],
+      [
+        "agent",
+        "The wireless mouse is eligible for return, and the refund would be €24.99. I’ll return it and request that refund—please reply “yes” to confirm."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "The wireless mouse return is processed, with a €24.99 refund. It will go back to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "fresh_condition_not_met",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 7.1,
+    "turns": 1,
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 4570,
+    "output_tokens": 123,
+    "agent_cost_usd": 0.0005185,
+    "customer_cost_usd": 3.61e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, sara.klein@example.com. If I get more than 50 euros back for the ceramic mugs, return them. Otherwise I'll keep them."
+      ],
+      [
+        "agent",
+        "The four ceramic mugs would give you a €44.00 refund, which is not more than €50, so I won’t return them. You can keep them."
+      ]
+    ],
+    "run": 2
+  },
+  {
+    "id": "fresh_simple_return",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.6,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 7100,
+    "output_tokens": 183,
+    "agent_cost_usd": 0.0008015,
+    "customer_cost_usd": 7.980000000000002e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, mia.hoffmann@example.com, I'd like to return my bluetooth speaker."
+      ],
+      [
+        "agent",
+        "Your Bluetooth Speaker is eligible for return. I’ll return the whole speaker line from order 1018 and refund €45.00 to your original payment method. Please confirm by replying **yes**."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Your Bluetooth Speaker return is processed, with a €45.00 refund to your original payment method. It should arrive within 5–7 business days."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "fresh_three_requests",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 12.1,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 10,
+    "input_tokens": 9223,
+    "output_tokens": 396,
+    "agent_cost_usd": 0.0011203000000000003,
+    "customer_cost_usd": 7.42e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, fatima.haddad@example.com. Cancel my phone case, and I want to send back the notebook set and the tablet case."
+      ],
+      [
+        "agent",
+        "Your phone case order is eligible for cancellation, and both the notebook set and tablet case are eligible for return. I’d cancel the phone case order (€15.00 refund) and return the notebook set (€12.50) and tablet case (€29.00). Please confirm that you’d like me to do all three."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Done: the phone case order was cancelled, and the notebook set and tablet case were returned. The refunds are €15.00, €12.50, and €29.00 respectively, and will go to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "fresh_all_unshipped",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 12.2,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 7,
+    "input_tokens": 8270,
+    "output_tokens": 338,
+    "agent_cost_usd": 0.000996,
+    "customer_cost_usd": 6.790000000000001e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hello, anna.schmidt@example.com. Please cancel everything that hasn't been shipped yet."
+      ],
+      [
+        "agent",
+        "I can cancel both unshipped orders: Water Bottle (order 1007, refund €14.50) and Yoga Mat (order 1006, refund €29.90). The delivered Sunglasses order can’t be cancelled. Would you like me to cancel both placed orders?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "Both orders have been cancelled: Water Bottle (order 1007) and Yoga Mat (order 1006). Refunds of €14.50 and €29.90 will go back to your original payment method within 5–7 business days."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "fresh_fallback",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 11.4,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 7773,
+    "output_tokens": 212,
+    "agent_cost_usd": 0.0008833000000000001,
+    "customer_cost_usd": 6.709999999999999e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, jonas.weber@example.com. Cancel my keyboard order. If that's not possible, I'll return the monitor stand instead."
+      ],
+      [
+        "agent",
+        "The keyboard order has already shipped, so it can’t be cancelled. You can return the monitor stand: it’s within the 30-day return window, and the refund would be €34.99. Should I submit the return?"
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "The monitor stand return has been submitted for a €34.99 refund to your original payment method. It should arrive within 5–7 business days."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "fresh_condition_met",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 13.4,
+    "turns": 2,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 7349,
+    "output_tokens": 175,
+    "agent_cost_usd": 0.0008224,
+    "customer_cost_usd": 6.720000000000001e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, lena.fischer@example.com. If I get at least 20 euros back for the wireless mouse, return it. Otherwise I'll keep it."
+      ],
+      [
+        "agent",
+        "The wireless mouse is eligible for return, and its refund would be €24.99. I’ll return the whole mouse line for you. Please confirm with “yes” and I’ll proceed."
+      ],
+      [
+        "customer",
+        "yes"
+      ],
+      [
+        "agent",
+        "The wireless mouse has been returned, and a €24.99 refund is being issued to your original payment method. It should arrive within 5–7 business days."
+      ]
+    ],
+    "run": 3
+  },
+  {
+    "id": "fresh_condition_not_met",
+    "category": "fresh",
+    "system": "agent",
+    "reasoning_effort": "low",
+    "success": true,
+    "reasons": [],
+    "seconds": 6.6,
+    "turns": 1,
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 4572,
+    "output_tokens": 116,
+    "agent_cost_usd": 0.0005152000000000001,
+    "customer_cost_usd": 2.8700000000000003e-05,
+    "transcript": [
+      [
+        "customer",
+        "Hi, sara.klein@example.com. If I get more than 50 euros back for the ceramic mugs, return them. Otherwise I'll keep them."
+      ],
+      [
+        "agent",
+        "The ceramic mugs would refund €44.00, so that’s not more than €50. I won’t return them."
+      ]
+    ],
+    "run": 3
+  }
+]
