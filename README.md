@@ -57,15 +57,26 @@ Both use the same model, the same tools, the same policy checks and the same app
 |                                                | Agent        | Workflow     |
 | ---------------------------------------------- | ------------ | ------------ |
 | **30 scenarios × 3 runs**                      | 90/90 (100%) | 83/90 (92%)  |
-| Cost per conversation                          | $0.00077     | $0.00031     |
+| Cost per conversation, before cache discount   | $0.00077     | $0.00031     |
 | Time per conversation                          | 10.6 s       | 7.8 s        |
 | **6 new scenarios × 3 runs**, no tuning on them | 18/18 (100%) | 18/18 (100%) |
-| Cost per conversation                          | $0.00085     | $0.00025     |
+| Cost per conversation, before cache discount   | $0.00085     | $0.00025     |
 | Time per conversation                          | 11.4 s       | 6.2 s        |
 
-**My conclusion: for this shop, I would ship the workflow.** With only three possible actions, it reached the same result on the new scenarios for about a third of the cost. The agent handled conditional requests such as _"if that's not possible, I'll return the monitor stand instead"_ more smoothly, but the outcome was the same. I would choose the agent once the number of tools and paths grows.
+**My conclusion: for this shop, I would ship the workflow.** On the new scenarios both passed every run, and the workflow needed fewer than half the model calls and little more than half the time. The agent handled conditional requests such as _"if that's not possible, I'll return the monitor stand instead"_ more smoothly, but the outcome was the same.
+
+**The real cost gap is smaller than the table shows.** The agent sends the same text again and again, and OpenAI charges much less for repeated input. In the conversation [traced below](#observability), 85% of the agent's input was cached and none of the workflow's: about $0.0005 against $0.0004.
 
 **The first comparison was misleading.** My first workflow passed only 62 of 90 runs, which made the agent look far better than it is. That workflow handled one request per chat and never asked for confirmation. After I rebuilt it properly, most of the gap was gone.
+
+### What this result doesn't tell
+
+Two perfect scores also mean that the new scenarios were **too easy to separate the systems**. The shop is small and its data is clean: three possible actions, 25 orders, and scenarios I wrote myself.
+
+- **A larger shop could favour the agent.** Every new tool and every new combination needs another planned path in the workflow, while the agent can combine tools by itself. I expect the difference to show there, but I haven't tested it.
+- **Where mistakes are expensive, I wouldn't rely on either one alone.** A workflow is easier to predict and audit, and an agent can behave differently on the same request. In both systems, the safety comes from the checks in code and the human approval, not from the model.
+
+The next useful test would be real conversations and more tools, not more scenarios like these.
 
 ---
 
@@ -206,7 +217,7 @@ None of the workflow's seven failures changed anything it shouldn't have. In six
 - I wrote the scenarios myself, and the simulated customer is mostly cooperative.
 - I designed the workflow after seeing the first one fail on the 30 scenarios, so that set favours it. That's why I added six new ones.
 - Six new scenarios are a small sample.
-- Costs are upper bounds, because they ignore the discount for cached input.
+- Costs ignore the discount for cached input, which helps the agent more than the workflow.
 
 ---
 
