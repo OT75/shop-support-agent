@@ -34,6 +34,8 @@ class ChatResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if not os.environ.get("STAFF_TOKEN"):
+        raise RuntimeError("STAFF_TOKEN is missing. Set it in .env.")
     with checkpointer_pool() as checkpointer:
         app.state.graph = build_graph(checkpointer)
         yield
